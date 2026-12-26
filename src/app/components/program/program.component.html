@@ -1,0 +1,127 @@
+<div class="program-container">
+    <header class="program-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a routerLink="/home" class="home-link">← Back to Home</a>
+                <h1>Program Management</h1>
+            </div>
+            <div class="header-actions">
+                <button class="add-btn" (click)="toggleAddMode()">
+                    {{ isAddMode ? 'Back to List' : '+ Add Program' }}
+                </button>
+                <button class="logout-btn-header" (click)="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Error/Success Messages -->
+        <div class="alert error" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <div class="alert success" *ngIf="successMessage">{{ successMessage }}</div>
+
+        <!-- Add/Edit Form -->
+        <div class="glass-card form-card" *ngIf="isAddMode">
+            <h2>{{ editingProgramId ? 'Edit Program' : 'New Program' }}</h2>
+            <form [formGroup]="programForm" (ngSubmit)="onSubmit()" class="program-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Program Name</label>
+                        <input type="text" formControlName="programName" placeholder="e.g. Football Tournament">
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="activeStatus" [checked]="programForm.get('active')?.value"
+                            (click)="toggleActive()">
+                        <label for="activeStatus">Active Status</label>
+                    </div>
+                </div>
+
+                <!-- Categories Section - Only show in edit mode -->
+                <div class="categories-section" *ngIf="editingProgramId">
+                    <div class="section-header">
+                        <label>Categories</label>
+                        <button type="button" class="add-category-btn" (click)="addCategory()">
+                            + Add Category
+                        </button>
+                    </div>
+                    <div formArrayName="categories" class="category-list">
+                        <div *ngFor="let cat of categories.controls; let i = index" [formGroupName]="i"
+                            class="category-item">
+                            <input type="text" formControlName="categoryName" placeholder="Category name"
+                                class="category-input">
+                            <div class="category-actions">
+                                <input type="checkbox" [id]="'cat-active-' + i" formControlName="active">
+                                <label [for]="'cat-active-' + i" class="category-active-label">Active</label>
+                                <button type="button" class="save-category-btn" (click)="saveCategory(i)"
+                                    [disabled]="savingCategoryIndex === i">
+                                    {{ savingCategoryIndex === i ? 'Saving...' : 'Save' }}
+                                </button>
+                                <button type="button" class="remove-category-btn" (click)="removeCategory(i)"
+                                    [disabled]="categories.length === 1">×</button>
+                            </div>
+                            <div class="category-message" *ngIf="categorySaveMessages[i]"
+                                [class.success]="categorySaveMessages[i].type === 'success'"
+                                [class.error]="categorySaveMessages[i].type === 'error'">
+                                {{ categorySaveMessages[i].message }}
+                            </div>
+                        </div>
+                        <div *ngIf="categories.length === 0" class="no-categories">
+                            No categories added yet. Click "+ Add Category" to start.
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" (click)="toggleAddMode()">Cancel</button>
+                    <button type="submit" class="submit-btn" [disabled]="programForm.invalid || loading">
+                        {{ loading ? 'Saving...' : 'Save Program' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Programs Table -->
+        <div class="glass-card table-card" *ngIf="!isAddMode">
+            <div class="table-header">
+                <h2>Active Programs</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Program Name</th>
+                            <th>Categories</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let program of programs">
+                            <td>{{ program.programName }}</td>
+                            <td>
+                                <div class="category-tags">
+                                    <span *ngFor="let cat of program.categories" class="category-tag"
+                                        [class.inactive]="!cat.active">
+                                        {{ cat.categoryName }}
+                                    </span>
+                                    <span *ngIf="!program.categories || program.categories.length === 0"
+                                        class="no-data">-</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge" [class.active]="program.active">
+                                    {{ program.active ? 'Active' : 'Inactive' }}
+                                </span>
+                            </td>
+                            <td class="actions-cell">
+                                <button class="edit-btn" (click)="onEdit(program)">Edit</button>
+                                <button class="delete-btn" (click)="onDelete(program.id)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="programs.length === 0 && !loading">
+                            <td colspan="4" class="empty-state">No programs found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

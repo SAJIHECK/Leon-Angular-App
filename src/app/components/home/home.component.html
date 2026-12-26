@@ -1,0 +1,52 @@
+<div class="home-container">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <img src="/logo.jpg" alt="LEON MLTR" class="nav-logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li *ngFor="let item of menuItems">
+                        <a [routerLink]="item.link">{{ item.name }}</a>
+                    </li>
+                    <li>
+                        <button class="logout-link-btn" (click)="logout()">Logout</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-banner-v2">
+            <img src="/final-home-banner.png" alt="Leon MLTR Banner" class="banner-img">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card" *ngFor="let feature of features">
+                <div class="feature-icon">{{ feature.icon }}</div>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.desc }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>Contact Us</h4>
+                <p>📞 123 456 7890</p>
+                <p>📧 info@leonmlts.com</p>
+                <p>🌐 www.leonmlclorts.com</p>
+            </div>
+            <div class="copyright">
+                <p>Copyright @ 2021 LEON - Club Portal</p>
+            </div>
+        </div>
+    </footer>
+</div>

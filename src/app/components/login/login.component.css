@@ -1,0 +1,174 @@
+:host {
+  display: block;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.login-card {
+  display: flex;
+  width: 900px;
+  max-width: 95vw;
+  height: 600px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Left Pane Styles */
+.logo-pane {
+  flex: 1;
+  background-color: #d32f2f;
+  /* The red from the image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-container {
+  width: 250px;
+}
+
+.leon-logo {
+  width: 100%;
+  height: auto;
+}
+
+/* Right Pane Styles */
+.form-pane {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.form-content {
+  width: 100%;
+  max-width: 350px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #d32f2f;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.eye-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sign-in-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: opacity 0.2s;
+}
+
+.sign-in-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.sign-in-btn:disabled {
+  background-color: #ffa4a4;
+  cursor: not-allowed;
+}
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  color: #d32f2f;
+  text-decoration: none;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.signup-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+}
+
+.signup-footer a {
+  color: #d32f2f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.error-msg {
+  color: #d32f2f;
+  font-size: 13px;
+  margin-bottom: 12px;
+}

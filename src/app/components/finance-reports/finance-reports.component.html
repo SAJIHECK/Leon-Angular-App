@@ -1,0 +1,200 @@
+<div class="reports-container">
+    <header class="reports-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a routerLink="/finance" class="back-link">← Back to Dashboard</a>
+                <h1>Finance Reports</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Filters -->
+        <div class="filters-card">
+            <form [formGroup]="filterForm" (ngSubmit)="viewReport()">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <label>Program</label>
+                        <select formControlName="programId">
+                            <option value="">Select Program</option>
+                            <option *ngFor="let p of activePrograms" [value]="p.id">{{ p.programName }}</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select formControlName="categoryId">
+                            <option value="">All Categories</option>
+                            <option *ngFor="let c of categories" [value]="c.id">{{ c.categoryName }}</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group button-group">
+                        <button type="submit" class="view-btn" [disabled]="loading">
+                            {{ loading ? 'Loading...' : 'View Report' }}
+                        </button>
+                        <button type="button" class="download-btn" (click)="downloadPdf()" [disabled]="loading">
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Summary Cards (Visible only after searching or initially filtered?) 
+             User asked to show below filters -->
+        <div class="summary-grid" *ngIf="showResults">
+            <div class="summary-card cash">
+                <div class="card-title">Cash in Hand</div>
+                <div class="card-value">₹ {{ summary.cash | number:'1.0-0' }}</div>
+            </div>
+            <div class="summary-card upi">
+                <div class="card-title">UPI Balance</div>
+                <div class="card-value">₹ {{ summary.upi | number:'1.0-0' }}</div>
+            </div>
+            <div class="summary-card bank">
+                <div class="card-title">Bank Balance</div>
+                <div class="card-value">₹ {{ summary.bank | number:'1.0-0' }}</div>
+            </div>
+            <div class="summary-card total">
+                <div class="card-title">Total Balance</div>
+                <div class="card-value">₹ {{ summary.total | number:'1.0-0' }}</div>
+            </div>
+        </div>
+
+        <!-- Detailed Transactions Table -->
+        <div class="table-card" *ngIf="showResults">
+            <div class="card-header">
+                <h2>Transaction Details</h2>
+                <span class="result-count">{{ transactions.length }} transactions found</span>
+            </div>
+
+            <div class="table-scroll-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Program</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Payment Mode</th>
+                            <th>Collected From / Paid To</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let tx of transactions">
+                            <td>{{ tx.transactionDate }}</td>
+                            <td>{{ tx.program.programName }}</td>
+                            <td>{{ tx.category?.categoryName || '-' }}</td>
+                            <td>
+                                <span class="badge" [class.income]="tx.transactionType === 'INCOME'"
+                                    [class.expense]="tx.transactionType === 'EXPENSE'">
+                                    {{ tx.transactionType }}
+                                </span>
+                            </td>
+                            <td>{{ tx.paymentMode }}</td>
+                            <td>{{ tx.transactionType === 'INCOME' ? tx.collectedFrom : tx.paidTo }}</td>
+                            <td class="amount-cell">₹ {{ tx.amount | number:'1.2-2' }}</td>
+                            <td class="action-cell">
+                                <button
+                                    *ngIf="tx.transactionType === 'INCOME'"
+                                    class="receipt-btn"
+                                    (click)="downloadReceipt(tx)"
+                                    title="Download Receipt">
+                                    🧾
+                                </button>
+                                <button class="delete-btn" (click)="deleteTransaction(tx.id!)" title="Delete">
+                                    🗑️
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="transactions.length === 0">
+                            <td colspan="8" class="empty-state">
+                                No transactions found for the selected criteria.
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot *ngIf="transactions.length > 0">
+                        <tr class="totals-row">
+                            <td colspan="6" class="text-right"><strong>Total Summary:</strong></td>
+                            <td colspan="2">
+                                <div class="total-summary">
+                                    <span class="income-text">Income: ₹ {{ totalIncome | number:'1.2-2' }}</span>
+                                    <span class="expense-text">Expense: ₹ {{ totalExpense | number:'1.2-2' }}</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ HIDDEN PRINTABLE RECEIPT ═══════════ -->
+<div id="leon-receipt-print" style="display:none;">
+  <div class="lr-card">
+
+    <!-- HEADER – actual banner image -->
+    <div class="lr-header">
+      <img src="assets/leon-banner.png" class="lr-banner-img" alt="LEON MLTR"/>
+    </div>
+
+    <!-- RECEIPT NO -->
+    <div class="lr-receipt-no">
+      <span>RECEIPT NO: <span id="lr-receipt-id"></span></span>
+    </div>
+
+    <!-- TITLE -->
+    <div class="lr-title">
+      <h2>Official Club Contribution &amp; Membership Receipt</h2>
+    </div>
+
+    <!-- BODY with watermark -->
+    <div class="lr-body">
+
+      <!-- WATERMARK LOGO -->
+      <div class="lr-watermark">
+        <img src="assets/leon-logo.png" class="lr-watermark-img" alt=""/>
+      </div>
+
+      <!-- Fields -->
+      <div class="lr-field">
+        <span class="lr-label">Member / Donor Name:</span>
+        <span class="lr-value" id="lr-name"></span>
+      </div>
+
+      <div class="lr-field">
+        <span class="lr-label">Date:</span>
+        <span class="lr-value" id="lr-date"></span>
+      </div>
+
+      <div class="lr-field">
+        <span class="lr-label">For the Purpose of:</span>
+        <span class="lr-value" id="lr-purpose"></span>
+      </div>
+
+      <!-- HIGHLIGHTED AMOUNT BLOCK -->
+      <div class="lr-amount-block">
+        <div class="lr-amount-label">Amount Received</div>
+        <div class="lr-amount-value" id="lr-amount-digits"></div>
+      </div>
+
+    </div>
+
+    <!-- THANK YOU -->
+    <div class="lr-thankyou">
+      <div class="lr-gold-line"></div>
+      <p>Thank You for Your Valued Support!</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="lr-footer">
+      <p>Reg. No: MPM/CA/1780/2014</p>
+      <p>Email: leonmelattur&#64;gmail.com</p>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,175 @@
+<div class="finance-container">
+    <header class="finance-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a routerLink="/home" class="home-link">← Back to Home</a>
+                <h1>Finance Dashboard</h1>
+                <p class="subtitle">Treasurer Overview</p>
+            </div>
+            <div class="header-actions">
+                <button class="logout-btn-header" (click)="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Summary Cards -->
+        <div class="summary-grid" *ngIf="!isAddMode">
+            <div class="summary-card cash">
+                <div class="card-title">Cash in Hand</div>
+                <div class="card-value">₹ {{ summary.cash | number:'1.0-0' }}</div>
+            </div>
+            <div class="summary-card upi">
+                <div class="card-title">UPI Balance</div>
+                <div class="card-value">₹ {{ summary.upi | number:'1.0-0' }}</div>
+            </div>
+            <div class="summary-card bank">
+                <div class="card-title">Bank Balance</div>
+                <div class="card-value">₹ {{ summary.bank | number:'1.0-0' }}</div>
+            </div>
+            <div class="summary-card total">
+                <div class="card-title">Total Club Balance</div>
+                <div class="card-value">₹ {{ summary.total | number:'1.0-0' }}</div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-bar" *ngIf="!isAddMode">
+            <button class="add-transaction-btn" (click)="toggleAddMode()">+ Add Transaction</button>
+            <button class="view-reports-btn" routerLink="/finance/reports">View Reports</button>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div class="glass-card form-card" *ngIf="isAddMode">
+            <div class="card-header">
+                <h2>Record New Transaction</h2>
+                <button class="close-btn" (click)="toggleAddMode()">×</button>
+            </div>
+
+            <form [formGroup]="financeForm" (ngSubmit)="onSubmit()" class="finance-form">
+                <div class="form-grid">
+                    <div class="form-group" [class.error]="isFieldInvalid('programId')">
+                        <label class="required">Program</label>
+                        <select formControlName="programId">
+                            <option value="">Select Program</option>
+                            <option *ngFor="let p of activePrograms" [value]="p.id">{{ p.programName }}</option>
+                        </select>
+                        <span class="error-msg" *ngIf="isFieldInvalid('programId')">Program is required</span>
+                    </div>
+
+                    <div class="form-group" [class.error]="isFieldInvalid('categoryId')">
+                        <label class="required">Category</label>
+                        <select formControlName="categoryId">
+                            <option value="">Select Category</option>
+                            <option *ngFor="let c of categories" [value]="c.id">{{ c.categoryName }}</option>
+                        </select>
+                        <span class="error-msg" *ngIf="isFieldInvalid('categoryId')">Category is required</span>
+                    </div>
+
+                    <div class="form-group" [class.error]="isFieldInvalid('transactionDate')">
+                        <label class="required">Transaction Date</label>
+                        <input type="date" formControlName="transactionDate">
+                        <span class="error-msg" *ngIf="isFieldInvalid('transactionDate')">Date is required</span>
+                    </div>
+
+                    <div class="form-group" [class.error]="isFieldInvalid('transactionType')">
+                        <label class="required">Transaction Type</label>
+                        <select formControlName="transactionType">
+                            <option *ngFor="let t of transactionTypes" [value]="t">{{ t }}</option>
+                        </select>
+                        <span class="error-msg" *ngIf="isFieldInvalid('transactionType')">Type is required</span>
+                    </div>
+
+                    <div class="form-group" [class.error]="isFieldInvalid('paymentMode')">
+                        <label class="required">Payment Mode</label>
+                        <select formControlName="paymentMode">
+                            <option *ngFor="let m of paymentModes" [value]="m">{{ m }}</option>
+                        </select>
+                        <span class="error-msg" *ngIf="isFieldInvalid('paymentMode')">Payment mode is required</span>
+                    </div>
+
+                    <div class="form-group" [class.error]="isFieldInvalid('amount')">
+                        <label class="required">Amount (₹)</label>
+                        <input type="number" formControlName="amount" placeholder="0.00">
+                        <span class="error-msg" *ngIf="isFieldInvalid('amount')">Valid amount is required</span>
+                    </div>
+
+                    <div class="form-group" *ngIf="financeForm.get('transactionType')?.value === 'INCOME'"
+                        [class.error]="isFieldInvalid('collectedFrom')">
+                        <label class="required">Collected From</label>
+                        <input type="text" formControlName="collectedFrom" placeholder="Name">
+                        <span class="error-msg" *ngIf="isFieldInvalid('collectedFrom')">Required for Income</span>
+                    </div>
+
+                    <div class="form-group" *ngIf="financeForm.get('transactionType')?.value === 'EXPENSE'"
+                        [class.error]="isFieldInvalid('paidTo')">
+                        <label class="required">Paid To</label>
+                        <input type="text" formControlName="paidTo" placeholder="Name">
+                        <span class="error-msg" *ngIf="isFieldInvalid('paidTo')">Required for Expense</span>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label>Purpose</label>
+                        <input type="text" formControlName="purpose" placeholder="Description">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Remarks</label>
+                        <textarea formControlName="remarks" rows="2" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="alert error" *ngIf="errorMessage">{{ errorMessage }}</div>
+                <div class="alert success" *ngIf="successMessage">{{ successMessage }}</div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" (click)="toggleAddMode()">Cancel</button>
+                    <button type="submit" class="submit-btn" [disabled]="financeForm.invalid || loading">
+                        Save Transaction
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Recent Transactions Table -->
+        <div class="glass-card table-card" *ngIf="!isAddMode">
+            <div class="table-header">
+                <h2>Recent Transactions</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Program</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Mode</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let tx of transactions">
+                            <td>{{ tx.transactionDate }}</td>
+                            <td>{{ tx.program.programName }}</td>
+                            <td>{{ tx.category?.categoryName || '-' }}</td>
+                            <td>
+                                <span class="badge" [class.income]="tx.transactionType === 'INCOME'"
+                                    [class.expense]="tx.transactionType === 'EXPENSE'">
+                                    {{ tx.transactionType }}
+                                </span>
+                            </td>
+                            <td>{{ tx.paymentMode }}</td>
+                            <td class="amount-cell">₹ {{ tx.amount | number:'1.2-2' }}</td>
+                        </tr>
+                        <tr *ngIf="transactions.length === 0">
+                            <td colspan="6" class="empty-state">No recent transactions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

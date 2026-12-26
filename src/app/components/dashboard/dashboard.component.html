@@ -1,0 +1,20 @@
+<div class="dashboard-container">
+    <nav class="navbar">
+        <div class="logo">Leon App</div>
+        <div class="user-info">
+            <span class="role-badge">{{ authService.getRole() }}</span>
+            <button (click)="logout()" class="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="content">
+        <h1>Dashboard</h1>
+        <div class="welcome-card">
+            <h2>Welcome back!</h2>
+            <p>You have successfully logged in using JWT authentication.</p>
+            <p>Your current role is: <strong>{{ authService.getRole() }}</strong></p>
+            <p class="token-info">Your JWT token is securely stored in local session and included in every API call via
+                the AuthInterceptor.</p>
+        </div>
+    </main>
+</div>

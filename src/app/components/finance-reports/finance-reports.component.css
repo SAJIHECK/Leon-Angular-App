@@ -1,0 +1,566 @@
+.reports-container {
+    min-height: 100vh;
+    background-color: #f9f9f9;
+    padding-bottom: 50px;
+}
+
+.reports-header {
+    background-color: #4a0404;
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 40px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.back-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+.header-left h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Filters Card */
+.filters-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+}
+
+.filters-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #4a0404;
+}
+
+.view-btn {
+    background-color: #4a0404;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    height: 42px;
+}
+
+.view-btn:hover:not(:disabled) {
+    background-color: #6a0606;
+}
+
+.view-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Summary Cards - Reusing styles but scoped */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+.summary-card.cash {
+    border-bottom: 4px solid #4CAF50;
+}
+
+.summary-card.upi {
+    border-bottom: 4px solid #2196F3;
+}
+
+.summary-card.bank {
+    border-bottom: 4px solid #9C27B0;
+}
+
+.summary-card.total {
+    background: #4a0404;
+    color: white;
+    border-bottom: 4px solid #d32f2f;
+}
+
+.card-title {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.summary-card.total .card-title {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+}
+
+.summary-card.total .card-value {
+    color: white;
+}
+
+/* Table Styles */
+.table-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.result-count {
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.table-scroll-container {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    position: sticky;
+    top: 0;
+    background: #f8f9fa;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-size: 14px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.income {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge.expense {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.amount-cell {
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* Action cell – holds receipt + delete side by side */
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* Receipt download button */
+.receipt-btn {
+    background: #e8f5e9;
+    border: none;
+    color: #2e7d32;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.receipt-btn:hover {
+    background: #c8e6c9;
+    transform: scale(1.1);
+}
+
+.delete-btn {
+    background: #ffebee;
+    border: none;
+    color: #c62828;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.delete-btn:hover {
+    background: #ffcdd2;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.download-btn {
+    background-color: #ffffff;
+    color: #4a0404;
+    border: 1px solid #4a0404;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 42px;
+}
+
+.download-btn:hover:not(:disabled) {
+    background-color: #4a0404;
+    color: white;
+}
+
+.download-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+tfoot {
+    background-color: #f8f9fa;
+    border-top: 2px solid #eee;
+    font-weight: bold;
+}
+
+.totals-row td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.text-right {
+    text-align: right;
+    padding-right: 20px;
+    color: #555;
+    font-size: 15px;
+}
+
+.total-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.income-text {
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+.expense-text {
+    color: #c62828;
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    font-style: italic;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+/* ══════════════════════════════════════════════════════
+   LEON RECEIPT CARD
+══════════════════════════════════════════════════════ */
+
+/* Overlay wrapper */
+#leon-receipt-print {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.78);
+}
+
+/* Receipt card */
+.lr-card {
+    width: 500px;
+    background: #fffdf5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    border: 3px solid #c0a050;
+    font-family: Arial, sans-serif;
+}
+
+/* ── Banner header image ── */
+.lr-header {
+    padding: 0;
+    line-height: 0;
+    border-bottom: 4px solid #c0a050;
+}
+
+.lr-banner-img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* ── Receipt No strip ── */
+.lr-receipt-no {
+    background: #faf3dc;
+    border-bottom: 1px solid #c0a050;
+    padding: 7px 24px;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a0404;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ── Title ── */
+.lr-title {
+    text-align: center;
+    padding: 16px 24px 10px;
+    border-bottom: 1px dashed #c0a050;
+}
+
+.lr-title h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2a0000;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ── Body – relative for watermark ── */
+.lr-body {
+    position: relative;
+    padding: 24px 32px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fffdf5;
+    overflow: hidden;
+}
+
+/* ── WATERMARK ── */
+.lr-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.lr-watermark-img {
+    width: 75%;
+    opacity: 0.07;
+    filter: grayscale(100%);
+}
+
+/* ── Fields – must sit above watermark ── */
+.lr-field {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.lr-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a0404;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+    min-width: 160px;
+}
+
+.lr-value {
+    flex: 1;
+    border-bottom: 1.5px solid #999;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding-bottom: 2px;
+    min-height: 20px;
+}
+
+/* ── HIGHLIGHTED AMOUNT BLOCK ── */
+.lr-amount-block {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    background: #c0001a;
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    border: 2px solid #c0a050;
+    box-shadow: 0 4px 16px rgba(192, 0, 26, 0.3);
+}
+
+.lr-amount-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.lr-amount-value {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-family: 'Arial Black', Arial, sans-serif;
+}
+
+/* ── Thank you ── */
+.lr-thankyou {
+    text-align: center;
+    padding: 14px 24px;
+    border-top: 1px dashed #c0a050;
+    background: #fffdf5;
+}
+
+.lr-gold-line {
+    width: 60%;
+    height: 1.5px;
+    background: linear-gradient(to right, transparent, #c0a050, transparent);
+    margin: 0 auto 10px;
+}
+
+.lr-thankyou p {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2a0000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ── Footer ── */
+.lr-footer {
+    background: #c0001a;
+    border-top: 4px solid #c0a050;
+    padding: 12px 24px;
+    text-align: center;
+}
+
+.lr-footer p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.8;
+    margin: 0;
+}
